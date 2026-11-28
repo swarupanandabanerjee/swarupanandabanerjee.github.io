@@ -293,6 +293,18 @@ window.MathJax = {
             <span class="vc-number is-pending" data-visitor-count>&mdash;</span>
             <span class="vc-label">Total visits</span>
           </div>
+          <!-- ✏️ Local time in Kharagpur (updates every second, filled in by home.js) -->
+          <div class="vx-clock" data-ist-clock hidden>
+            <span class="vx-sky" aria-hidden="true">
+              <svg class="vx-sun" viewBox="0 0 32 32"><g class="vx-rays" stroke="#f2a516" stroke-width="2.2" stroke-linecap="round"><path d="M16 2.5v4M16 25.5v4M2.5 16h4M25.5 16h4M6.4 6.4l2.8 2.8M22.8 22.8l2.8 2.8M6.4 25.6l2.8-2.8M22.8 9.2l2.8-2.8"/></g><circle cx="16" cy="16" r="6.5" fill="#ffc83d"/></svg>
+              <svg class="vx-moon" viewBox="0 0 32 32"><path d="M20.5 5.5a11 11 0 1 0 6 18.6A9 9 0 0 1 20.5 5.5Z" fill="#9fb4d8"/><path class="vx-star" d="M25 6.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" fill="#d4a63a"/></svg>
+            </span>
+            <span class="vx-time-wrap">
+              <span class="vx-time" data-ist-time>--:--</span>
+              <span class="vx-place">in Kharagpur, India</span>
+              <span class="vx-diff" data-ist-diff></span>
+            </span>
+          </div>
           <span class="vc-pending">Not yet connected</span>
           <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Live</span>
         </div>
@@ -304,6 +316,8 @@ window.MathJax = {
                ================================================================ -->
           <script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=tvziN135yhKVas46-FfPLW0Ig0UiuAAL0rUD3BKO2NI&cl=ffffff&w=a"></script>
         </div>
+        <!-- ✏️ Rotating "Welcome" in many languages (the list is in home.js: WELCOME) -->
+        <p class="vx-welcome" data-welcome aria-hidden="true"><span class="vx-word"></span><span class="vx-lang"></span></p>
         <div class="visitor-placeholder">
           <div class="vp-map">
             <img src="world-dots.svg" alt="" width="320" height="160">

@@ -1455,3 +1455,33 @@ a.org-tile:hover::after, a.org-tile:focus-visible::after { opacity: 1; transform
 @keyframes xp-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
 @keyframes xp-fade { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .entries.with-logos .entry > * { animation: none !important; opacity: 1 !important; } }
+
+/* ---------- Home visitor box: Kharagpur local time + rotating welcome ---------- */
+.visitor-card.has-widget .visitor-head { justify-content: space-between; align-items: center; }
+.vx-clock { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.vx-clock[hidden] { display: none; }
+.vx-sky { position: relative; width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  background: color-mix(in srgb, #f5b81c 14%, transparent); }
+.vx-sky svg { position: absolute; width: 26px; height: 26px; }
+.vx-moon { display: none; }
+.vx-clock.is-night .vx-sky { background: color-mix(in srgb, #7f9cc4 18%, transparent); }
+.vx-clock.is-night .vx-sun { display: none; }
+.vx-clock.is-night .vx-moon { display: block; }
+.vx-rays { transform-origin: 16px 16px; animation: vx-spin 24s linear infinite; }
+@keyframes vx-spin { to { transform: rotate(360deg); } }
+.vx-star { transform-origin: 25px 9.5px; animation: vx-twinkle 2.6s ease-in-out infinite; }
+@keyframes vx-twinkle { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.6); } }
+.vx-time-wrap { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.vx-time { font-family: var(--font-serif); font-weight: 600; font-size: 1.35rem; color: var(--text); font-variant-numeric: tabular-nums; }
+.vx-time small { font-family: var(--font-sans, inherit); font-size: .7rem; font-weight: 600; letter-spacing: .06em; margin-left: 4px; color: var(--muted); }
+.vx-colon { animation: vx-blink 2s steps(1) infinite; }
+@keyframes vx-blink { 50% { opacity: .25; } }
+.vx-place { font-size: .76rem; color: var(--muted); }
+.vx-diff { font-size: .7rem; color: var(--muted); opacity: .85; }
+.vx-welcome { margin: 14px 0 2px; text-align: center; min-height: 2.6em; transition: opacity .45s ease, transform .45s ease; }
+.vx-welcome.is-out { opacity: 0; transform: translateY(-6px); }
+.vx-word { display: block; font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600; color: var(--accent); }
+.vx-lang { display: block; margin-top: 2px; font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.visitor-card:not(.has-widget) .vx-welcome, .visitor-card:not(.has-widget) .vx-clock { display: none; }
+@media (prefers-reduced-motion: reduce) { .vx-rays, .vx-star, .vx-colon { animation: none; } .vx-welcome { transition: none; } }
+html.a11y-still .vx-rays, html.a11y-still .vx-star, html.a11y-still .vx-colon { animation: none; }

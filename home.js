@@ -268,6 +268,53 @@
       });
       vbox.querySelectorAll("iframe").forEach((f) => { try { f.src = f.src; } catch (e) { /* ignore */ } });
     };
+    /* Local time in Kharagpur (IST) with a sun or moon, and the difference from the visitor's own time */
+    const card = vbox.closest(".visitor-card");
+    const still = (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) ||
+      document.documentElement.classList.contains("a11y-still");
+    const clock = card.querySelector("[data-ist-clock]");
+    if (clock && window.Intl) {
+      const tEl = clock.querySelector("[data-ist-time]"), dEl = clock.querySelector("[data-ist-diff]");
+      const fmt = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit", hour12: true });
+      const hourIST = () => Number(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Kolkata", hour: "numeric", hour12: false }).format(new Date())) % 24;
+      // difference between IST (UTC+5:30) and the visitor's time zone
+      const mins = 330 + new Date().getTimezoneOffset();
+      if (dEl) {
+        if (mins === 0) dEl.textContent = "Same time zone as you";
+        else {
+          const h = Math.floor(Math.abs(mins) / 60), m = Math.abs(mins) % 60;
+          dEl.textContent = h + "h" + (m ? " " + m + "m" : "") + (mins > 0 ? " ahead of you" : " behind you");
+        }
+      }
+      const tick = () => {
+        const parts = fmt.formatToParts(new Date());
+        tEl.innerHTML = parts.map((p) => p.type === "literal" && p.value === ":" ? '<span class="vx-colon">:</span>'
+          : p.type === "dayPeriod" ? '<small>' + p.value + '</small>' : p.value).join("");
+        const hr = hourIST();
+        clock.classList.toggle("is-night", hr < 6 || hr >= 18);
+      };
+      tick(); setInterval(tick, 15000);
+      clock.hidden = false;
+    }
+
+    /* "Welcome" in many languages, one after another */
+    const WELCOME = [
+      ["Welcome", "English"], ["স্বাগতম", "Bengali"], ["स्वागत है", "Hindi"], ["Bienvenue", "French"],
+      ["Willkommen", "German"], ["Bienvenidos", "Spanish"], ["ようこそ", "Japanese"], ["欢迎", "Chinese"],
+      ["Benvenuti", "Italian"], ["Добро пожаловать", "Russian"], ["환영합니다", "Korean"], ["Bem-vindo", "Portuguese"]
+    ];
+    const wel = card.querySelector("[data-welcome]");
+    if (wel) {
+      const w = wel.querySelector(".vx-word"), l = wel.querySelector(".vx-lang");
+      let i = 0;
+      const put = () => { w.textContent = WELCOME[i][0]; l.textContent = WELCOME[i][1]; };
+      put();
+      if (!still) setInterval(() => {
+        wel.classList.add("is-out");
+        setTimeout(() => { i = (i + 1) % WELCOME.length; put(); wel.classList.remove("is-out"); }, 450);
+      }, 2600);
+    }
+
     if (hasWidget) {
       if ("IntersectionObserver" in window) {
         new IntersectionObserver((es) => es.forEach((e) => { onScreen = e.isIntersecting; })).observe(vbox);
