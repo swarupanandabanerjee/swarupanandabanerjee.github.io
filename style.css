@@ -899,7 +899,7 @@ a.nr-link:hover .nr-text { color: var(--accent); }
 }
 .page-band::after {   /* the chariot sketch, melting into the band */
   content: ""; position: absolute; z-index: -1; top: -4%; bottom: -10%; right: 0; width: min(31%, 500px);
-  background: url("gita-chariot-sketch.jpg") right center / cover no-repeat;
+  background: url("gita-chariot-sketch.webp") right center / cover no-repeat;
   mix-blend-mode: multiply; opacity: .62;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%), linear-gradient(to bottom, #000 70%, transparent);
   -webkit-mask-composite: source-in; mask-composite: intersect;
@@ -1086,7 +1086,7 @@ a.nr-link:hover .nr-text { color: var(--accent); }
 .footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, #e7b65a 25%, #1d4f91 75%, transparent); opacity: .75; }
 .footer::after {   /* faint chariot sketch on the right */
   content: ""; position: absolute; z-index: -1; right: 0; top: -30%; bottom: -40%; width: 360px;
-  background: url("gita-chariot-sketch.jpg") right center / cover no-repeat; mix-blend-mode: multiply; opacity: .13;
+  background: url("gita-chariot-sketch.webp") right center / cover no-repeat; mix-blend-mode: multiply; opacity: .13;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 55%); mask-image: linear-gradient(to right, transparent, #000 55%);
 }
 [data-theme="dark"] .footer::after { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; opacity: .1; }
@@ -1485,3 +1485,23 @@ a.org-tile:hover::after, a.org-tile:focus-visible::after { opacity: 1; transform
 .visitor-card:not(.has-widget) .vx-welcome, .visitor-card:not(.has-widget) .vx-clock { display: none; }
 @media (prefers-reduced-motion: reduce) { .vx-rays, .vx-star, .vx-colon { animation: none; } .vx-welcome { transition: none; } }
 html.a11y-still .vx-rays, html.a11y-still .vx-star, html.a11y-still .vx-colon { animation: none; }
+
+/* ---------- Home Biography buttons: icons, entrance, navy fill on hover ---------- */
+.bio-btns .btn.outline { position: relative; overflow: hidden; isolation: isolate;
+  background-color: transparent; color: var(--accent);
+  background-image: linear-gradient(var(--accent), var(--accent)); background-repeat: no-repeat; background-size: 0% 100%;
+  transition: transform .25s cubic-bezier(.3,1.5,.5,1), box-shadow .25s ease, color .3s ease, background-size .35s ease; }
+.bio-btns .bb-ico { width: 16px; height: 16px; flex: none; }
+/* entrance: the buttons rise in one after another when the Biography card appears */
+.card.m-reveal:not(.in) .bio-btns .btn { opacity: 0; }
+.card.m-reveal.in .bio-btns .btn { animation: bb-in .55s cubic-bezier(.2,.8,.3,1.25) backwards; animation-delay: calc(var(--i, 0) * 110ms + 350ms); }
+@keyframes bb-in { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: none; } }
+/* hover: navy fills in from the left, the text turns white, the button lifts and the icon hops */
+.bio-btns .btn.outline:hover, .bio-btns .btn.outline:focus-visible {
+  background-color: transparent; background-image: linear-gradient(var(--accent), var(--accent)); background-size: 100% 100%;
+  color: var(--accent-text); filter: none; text-decoration: none;
+  transform: translateY(-2px); box-shadow: 0 10px 18px -10px color-mix(in srgb, var(--accent) 75%, transparent); }
+.bio-btns .btn:hover .bb-ico, .bio-btns .btn:focus-visible .bb-ico { animation: bb-hop .5s ease; }
+@keyframes bb-hop { 40% { transform: translateY(-4px); } 70% { transform: translateY(1px); } }
+@media (prefers-reduced-motion: reduce) { .bio-btns .btn, .bio-btns .btn * { animation: none !important; transition: none !important; } .bio-btns .btn.outline:hover { transform: none; } }
+html.a11y-still .bio-btns .btn, html.a11y-still .bio-btns .btn * { animation: none !important; transition: none !important; }

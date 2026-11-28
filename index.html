@@ -35,6 +35,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
 <link rel="stylesheet" href="style.css">
+<!-- The Home banner picture starts downloading straight away -->
+<link rel="preload" as="image" href="gita-chariot-colour.webp" fetchpriority="high">
 
 <!-- MathJax: write LaTeX with $...$ (inline) or $$...$$ (display) anywhere on the page -->
 <script>
@@ -162,9 +164,10 @@ window.MathJax = {
       <p>My research focuses on <strong>mathematical modeling</strong> and <strong>applied analysis</strong> of complex biological and porous media. I work on the <strong>well-posedness</strong> and <strong>homogenization</strong> of partial differential equation (PDE) models, with particular emphasis on biphasic mixture and visco-morphoelastic models in biological and tissue-engineering systems.</p>
       <p>Before starting my PhD, I was a Junior Research Fellow at IIT Ropar, working on multi-scale analysis and computation of optimal control problems, and at IIT Bhilai, working on variational methods for non-local problems. I received my M.Sc. in Mathematics from Ramakrishna Mission Vivekananda Educational and Research Institute, Belur, and my B.Sc. in Mathematics from Bankura Christian College.</p>
       <p>Alongside research, I am a teaching assistant for NPTEL and IIT Kharagpur mathematics courses and a Subject Matter Expert for the NPTEL GATE Initiative.</p>
-      <div class="btn-row">
-        <a class="btn" href="research.html">My research</a>
-        <a class="btn outline" href="cv.html">Curriculum vitae</a>
+      <div class="btn-row bio-btns">
+        <a class="btn outline" href="research.html" style="--i:0"><svg class="bb-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></svg><span>My research</span></a>
+        <a class="btn outline" href="publications.html" style="--i:1"><svg class="bb-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M8 7.5h8M8 11h6"/></svg><span>Publications</span></a>
+        <a class="btn outline" href="cv.html" style="--i:2"><svg class="bb-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7l-4-4Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span>Curriculum vitae</span></a>
       </div>
     </section>
 

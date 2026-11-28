@@ -26,7 +26,7 @@
      translation  : the meaning, shown below in italics ("" for none)
      attribution  : small text at the bottom-right
      source       : (optional) web address the attribution links to
-     illustration : picture on the left, e.g. "gita-chariot.jpg"
+     illustration : picture on the left, e.g. "gita-chariot-colour.webp"
                     (any .jpg/.png/.svg uploaded to the repository)
                     ("" for no picture)
      background   : background picture, e.g. "quote-mountains.svg"
@@ -48,8 +48,8 @@ mām evaiṣhyasi yuktvaivam ātmānaṁ mat-parāyaṇaḥ`,
     translation: `Always think of Me, be devoted to Me, worship Me, and offer obeisance to Me. Having dedicated your mind and body to Me, you will certainly come to Me.`,
     attribution: "Bhagavad Gita – Chapter 9, Verse 34",
     source: "https://www.holy-bhagavad-gita.org/chapter/9/verse/34/",
-    illustration: "gita-chariot-colour.jpg",
-    background: "gita-chariot-colour.jpg",
+    illustration: "gita-chariot-colour.webp",
+    background: "gita-chariot-colour.webp",
     match: true,
     lang: ""
   }
@@ -159,7 +159,7 @@ upadekṣhyanti te jñānaṁ jñāninas tattva-darśhinaḥ`,
     el.innerHTML = `
       <div class="qb-bg"${q.background ? ` style="background-image:url('${esc(q.background)}')"` : ""}></div>
       <div class="qb-inner">
-        ${q.illustration ? `<div class="qb-art"><img src="${esc(q.illustration)}" alt="" loading="lazy"></div>` : ""}
+        ${q.illustration ? `<div class="qb-art"><img src="${esc(q.illustration)}" alt="" fetchpriority="high" decoding="async"></div>` : ""}
         <figure class="qb-text">
           <blockquote class="qb-verse"${q.lang ? ` lang="${esc(q.lang)}"` : ""}>${lines(q.verse)}</blockquote>
           ${q.transliteration ? `<p class="qb-translit">${lines(q.transliteration)}</p>` : ""}
