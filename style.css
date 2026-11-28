@@ -1406,3 +1406,52 @@ a.f-social:hover::before, .f-top:hover::before, .tag:hover::before, .pill:hover:
   .sb-v2 .affil { font-size: .82rem; }
   .sb-v2 .cv-btn { margin-top: 10px; }
 }
+
+/* ---------- Experience page: logo tiles (no timeline), entrance animation ---------- */
+/* ===== Experience: logo tiles, no timeline (Option B1) ===== */
+.entries.with-logos .entry { border-left: 0 !important; background: none !important; padding: 22px 0 22px 74px;
+  min-height: 56px; border-top: 1px solid var(--border); }
+.entries.with-logos .entry:first-child { padding-top: 0; border-top: 0; }
+.entries.with-logos .entry:last-child { padding-bottom: 0; }
+.entries.with-logos .entry::before, .entries.with-logos .entry::after { display: none !important; }
+.org-tile { position: absolute; left: 0; top: 22px; width: 54px; height: 54px; border-radius: 12px;
+  background: #fff; border: 1px solid var(--border); box-shadow: 0 3px 10px -6px rgba(15,30,60,.35);
+  display: grid; place-items: center; z-index: 1; }
+.entries.with-logos .entry:first-child .org-tile { top: 0; }
+.org-tile img { width: auto; height: auto; max-width: 46px; max-height: 46px; object-fit: contain; }
+[data-theme="dark"] .org-tile { border-color: #3a4658; }
+/* clickable logo: lifts, blue edge, small arrow badge */
+a.org-tile { transition: transform .25s cubic-bezier(.3,1.5,.5,1), box-shadow .25s ease, border-color .25s ease !important; }
+a.org-tile::after { content: "\2197"; position: absolute; right: -7px; top: -7px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-size: 11px; line-height: 18px; text-align: center; font-weight: 600;
+  opacity: 0; transform: scale(.4); transition: opacity .2s ease, transform .25s cubic-bezier(.3,1.6,.5,1); }
+[data-theme="dark"] a.org-tile::after { color: #0f1620; }
+.entries.with-logos .entry a.org-tile:hover, .entries.with-logos .entry a.org-tile:focus-visible {
+  transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 10px 18px -10px color-mix(in srgb, var(--accent) 70%, transparent); text-decoration: none; }
+a.org-tile:hover::after, a.org-tile:focus-visible::after { opacity: 1; transform: none; }
+.entries.with-logos .entry:hover > .org-tile:not(:hover) { transform: none; }
+/* institute and place on one line */
+.org-line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; }
+.org-place { display: inline-flex; align-items: center; gap: 5px; font-size: .88rem; }
+.org-place svg { width: 15px; height: 15px; }
+.entry-desc { margin: 8px 0 0; font-size: .94rem; line-height: 1.6; }
+@media (max-width: 560px) {
+  .entries.with-logos .entry { padding-left: 58px; }
+  .org-tile { width: 44px; height: 44px; border-radius: 10px; }
+  .org-tile img { max-width: 38px; max-height: 38px; }
+}
+.entries.with-logos.m-tl:not(.drawn) .entry > * { opacity: 1; transform: none; animation: none; }
+
+/* Animation 2: logo pop + line draw - logo pops in, divider draws across, text fades in */
+.entries.with-logos.m-tl .entry { border-top-color: transparent; }
+.entries.with-logos.m-tl .entry:not(:first-child)::before { display: block !important; content: ""; position: absolute; left: 0; right: 0; top: -1px;
+  height: 1px; width: auto; border: 0; border-radius: 0; background: var(--border) !important; transform-origin: left; transform: scaleX(0); }
+.entries.with-logos.m-tl.in .entry::before { animation: xp-draw .7s ease forwards !important; animation-delay: calc(var(--k,0) * 170ms) !important; }
+.entries.with-logos.m-tl.drawn .entry::before { transform: none; animation: none !important; }
+@keyframes xp-draw { to { transform: scaleX(1); } }
+.entries.with-logos.m-tl:not(.in) .entry > * { opacity: 0; }
+.entries.with-logos.m-tl.in:not(.drawn) .entry > .org-tile { animation: xp-pop .55s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(var(--k,0) * 170ms + 120ms); }
+.entries.with-logos.m-tl.in:not(.drawn) .entry > :not(.org-tile) { animation: xp-fade .6s ease both; animation-delay: calc(var(--k,0) * 170ms + 260ms); }
+@keyframes xp-pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes xp-fade { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .entries.with-logos .entry > * { animation: none !important; opacity: 1 !important; } }

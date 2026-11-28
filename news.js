@@ -45,7 +45,7 @@ const NEWS = [
   {
     date: "Oct 2025",
     type: "teaching",
-    text: `Joined the GATE&ndash;NPTEL project as a Subject Matter Expert for GATE Mathematics.`,
+    text: `Joined the NPTEL GATE Initiative as a Subject Matter Expert for GATE Mathematics.`,
     link: "teaching.html"
   },
   {
