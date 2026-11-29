@@ -8,7 +8,7 @@
 const SITE = {
   name: "Swarupananda Banerjee",
   nameBn: "স্বরূপানন্দ ব্যানার্জ্জী",     // shown under your name in the menu bar and footer (Bengali)
-  photo: "profile.jpg",        // replace this file to change your photo (keep the same name)
+  photo: "swarupananda-banerjee-square.webp",       // replace this file to change your photo (keep the same name)
   position: [                             // each line appears on its own line under your name
     "PhD Candidate"
   ],
