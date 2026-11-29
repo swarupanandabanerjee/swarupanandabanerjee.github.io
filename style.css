@@ -1505,3 +1505,12 @@ html.a11y-still .vx-rays, html.a11y-still .vx-star, html.a11y-still .vx-colon { 
 @keyframes bb-hop { 40% { transform: translateY(-4px); } 70% { transform: translateY(1px); } }
 @media (prefers-reduced-motion: reduce) { .bio-btns .btn, .bio-btns .btn * { animation: none !important; transition: none !important; } .bio-btns .btn.outline:hover { transform: none; } }
 html.a11y-still .bio-btns .btn, html.a11y-still .bio-btns .btn * { animation: none !important; transition: none !important; }
+
+/* ---------- Home Research interests: pale blue fills in from the left on hover ---------- */
+.ri-grid .ri { --ri-fill: color-mix(in srgb, var(--accent) 13%, #fff); --ri-edge: color-mix(in srgb, var(--accent) 45%, #fff);
+  background-image: linear-gradient(var(--ri-fill), var(--ri-fill)); background-repeat: no-repeat; background-size: 0% 100%;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background-size .4s ease, opacity .25s ease; }
+[data-theme="dark"] .ri-grid .ri { --ri-fill: color-mix(in srgb, var(--accent) 16%, var(--surface)); --ri-edge: color-mix(in srgb, var(--accent) 55%, var(--surface)); }
+.ri-grid .ri:hover, .ri-grid .ri:focus-visible { background-color: var(--surface); background-size: 100% 100%; border-color: var(--ri-edge); }
+.ri-grid .ri:hover::after, .ri-grid .ri:focus-visible::after { color: color-mix(in srgb, var(--accent) 70%, #fff); }
+@media (prefers-reduced-motion: reduce) { .ri-grid .ri { transition: none; } }
